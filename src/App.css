@@ -1,0 +1,7 @@
+.App {
+  text-align: center;
+}
+
+main {
+  padding-top: 80px; /* Adjust this value based on your header's height */
+}

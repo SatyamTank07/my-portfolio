@@ -1,0 +1,209 @@
+.hero-section {
+  display: flex;
+  flex-direction: column;
+  min-height: 78vh;
+  width: 100%;
+  max-width: 1000px; /* Match header width */
+  margin: 0 auto;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  margin-top: 80px; /* Account for fixed header */
+}
+
+/* Hero Content */
+.hero-content {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* Space between all three sections */
+  gap: 40px;
+  width: 100%;
+  max-width: 1000px; /* Match header width */
+}
+
+/* Social Links - Left Side (Green Box Position) */
+.hero-social-links {
+  display: flex;
+  flex-direction: column; /* Vertical stack */
+  gap: 20px;
+  font-size: 1.5em;
+  color: var(--primary-color);
+  align-items: center;
+  flex-shrink: 0; /* Don't shrink */
+  width: 60px; /* Fixed width for social links column */
+}
+
+.hero-social-links a {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.3s ease;
+}
+
+.hero-social-links a:hover {
+  color: var(--primary-color-dark);
+}
+
+/* Main Info - Center */
+.hero-main-info {
+  text-align: left;
+  flex: 1; /* Take remaining space */
+  max-width: 500px;
+  margin-right: 40px; /* Space before image (Rectangle space) */
+}
+
+.hero-main-info h1 {
+  font-size: 3.5em;
+  color: #333;
+  margin: 0 0 10px 0;
+  line-height: 1.1;
+  white-space: nowrap; /* Ensure the name stays on one line */
+}
+
+.hero-emojis {
+  font-size: 1.5em;
+  margin: 0 0 15px 0;
+}
+
+.hero-description {
+  font-size: 1.1em;
+  line-height: 1.5;
+  margin-bottom: 20px;
+  color: #555;
+}
+
+.hero-additional-description {
+  font-size: 1em;
+  line-height: 1.5;
+  margin-bottom: 30px;
+  color: #666;
+}
+
+.contact-button {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 5px;
+  font-size: 1em;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: background-color 0.3s ease;
+}
+
+.contact-button:hover {
+  background-color: var(--primary-color-dark);
+}
+
+/* Image Container - Right Side (Orange Circle Position) */
+.hero-image-container {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  display: flex;
+  align-items: flex-end; /* Align image to the bottom */
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hero-image-container::before {
+  content: '';
+  position: absolute;
+  bottom: 0; /* Position at the bottom */
+  left: 0;
+  width: 100%;
+  height: 100%; /* Make it slightly smaller than the container */
+  border-radius: 50%;
+  background-color: var(--primary-color);
+  z-index: 0;
+  animation: pulse 2s infinite;
+}
+
+.hero-image-circle {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: var(--primary-color-light);
+  z-index: 1;
+}
+
+.hero-image {
+  position: relative; /* Let it be positioned by the flex container */
+  width: 100%;
+  height: auto;
+  z-index: 2; /* Above the new circle */
+  border-radius: 50%;
+}
+
+/* Keyframes for the pulsing animation */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(var(--primary-color-rgb), 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 20px rgba(var(--primary-color-rgb), 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(var(--primary-color-rgb), 0);
+  }
+}
+
+/* Scroll Down Indicator */
+.scroll-down-indicator {
+  text-align: center;
+  margin-top: auto;
+  padding-bottom: 20px;
+  color: var(--primary-color);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .hero-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 30px;
+  }
+
+  .hero-social-links {
+    flex-direction: row;
+    justify-content: center;
+    width: auto;
+    order: -1; /* Move to top on mobile */
+  }
+
+  .hero-main-info {
+    text-align: center;
+    max-width: 100%;
+    margin-right: 0;
+    order: 1;
+  }
+
+  .hero-main-info h1 {
+    font-size: 2.5em;
+  }
+
+  .hero-image-container {
+    order: 2;
+    width: 200px;
+    height: 200px;
+  }
+
+  .hero-image {
+    width: 100%;
+    height: auto;
+  }
+
+  .contact-button {
+    margin: 0 auto;
+  }
+}

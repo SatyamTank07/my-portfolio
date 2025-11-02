@@ -1,0 +1,73 @@
+.contact-section {
+  padding: 60px 20px;
+  text-align: center;
+  background-color: #f9f9f9;
+}
+
+.contact-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.contact-container h2 {
+  font-size: 2.5em;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.contact-container p {
+  font-size: 1.1em;
+  color: #666;
+  margin-bottom: 40px;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+}
+
+.contact-item {
+  display: flex;
+  flex-direction: column; /* Changed from default (row) to column */
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  background-color: #fff;
+  padding: 20px; /* Increased padding for better spacing */
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.contact-icon {
+  font-size: 2.5em;
+  color: var(--primary-color); /* Purple color */
+}
+
+.contact-details {
+  text-align: center; /* Ensure text is centered */
+}
+
+.contact-details h3 {
+  font-size: 1.3em;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.contact-details p {
+  font-size: 1em;
+  color: #777;
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .contact-item {
+    flex-direction: column; /* Already column, so this remains the same */
+    text-align: center;
+  }
+
+  .contact-details {
+    margin-top: 10px;
+  }
+}

@@ -1,209 +1,167 @@
+/* ===== Full-viewport hero ===== */
 .hero-section {
   display: flex;
-  flex-direction: column;
-  min-height: 78vh;
-  width: 100%;
-  max-width: 1000px; /* Match header width */
-  margin: 0 auto;
-  box-sizing: border-box;
   align-items: center;
   justify-content: center;
-  margin-top: 80px; /* Account for fixed header */
-}
-
-/* Hero Content */
-.hero-content {
-  flex-grow: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between; /* Space between all three sections */
-  gap: 40px;
+  min-height: 100vh;
   width: 100%;
-  max-width: 1000px; /* Match header width */
+  padding: 40px 32px;
+  box-sizing: border-box;
+  background: #fafafa;
 }
 
-/* Social Links - Left Side (Green Box Position) */
-.hero-social-links {
+.hero-content {
   display: flex;
-  flex-direction: column; /* Vertical stack */
-  gap: 20px;
-  font-size: 1.5em;
-  color: var(--primary-color);
+  flex-direction: column;
   align-items: center;
-  flex-shrink: 0; /* Don't shrink */
-  width: 60px; /* Fixed width for social links column */
+  text-align: center;
+  width: 100%;
+  max-width: 640px;
 }
 
-.hero-social-links a {
-  text-decoration: none;
-  color: inherit;
-  transition: color 0.3s ease;
+/* ===== Text ===== */
+.hero-greeting {
+  font-size: 1.05rem;
+  color: #888;
+  margin: 0 0 6px 0;
+  letter-spacing: 0.04em;
+  font-weight: 500;
 }
 
-.hero-social-links a:hover {
-  color: var(--primary-color-dark);
+.hero-name {
+  font-size: clamp(2.6rem, 6vw, 4rem);
+  font-weight: 800;
+  color: #1a1a1a;
+  margin: 0 0 6px 0;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
 }
 
-/* Main Info - Center */
-.hero-main-info {
-  text-align: left;
-  flex: 1; /* Take remaining space */
-  max-width: 500px;
-  margin-right: 40px; /* Space before image (Rectangle space) */
+.hero-title {
+  font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+  font-weight: 600;
+  color: var(--primary-color);
+  margin: 0 0 28px 0;
+  letter-spacing: 0.01em;
 }
 
-.hero-main-info h1 {
-  font-size: 3.5em;
-  color: #333;
-  margin: 0 0 10px 0;
-  line-height: 1.1;
-  white-space: nowrap; /* Ensure the name stays on one line */
-}
-
-.hero-emojis {
-  font-size: 1.5em;
-  margin: 0 0 15px 0;
-}
-
-.hero-description {
-  font-size: 1.1em;
-  line-height: 1.5;
-  margin-bottom: 20px;
+.hero-bio {
+  font-size: 1rem;
+  line-height: 1.75;
   color: #555;
+  margin: 0 0 28px 0;
 }
 
-.hero-additional-description {
-  font-size: 1em;
-  line-height: 1.5;
-  margin-bottom: 30px;
-  color: #666;
+/* ===== Contact row ===== */
+.hero-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 32px;
+  justify-content: center;
 }
 
-.contact-button {
-  background-color: var(--primary-color);
-  color: white;
-  border: none;
-  padding: 12px 25px;
-  border-radius: 5px;
-  font-size: 1em;
-  cursor: pointer;
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.92rem;
+  color: #555;
+  text-decoration: none;
+  transition: color 0.2s ease;
+  font-weight: 500;
+}
+
+.contact-link:hover {
+  color: var(--primary-color);
+}
+
+/* ===== Actions row ===== */
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Download button */
+.download-button {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  transition: background-color 0.3s ease;
+  background: var(--primary-color);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 13px 28px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+  box-shadow: 0 4px 16px rgba(var(--primary-color-rgb), 0.25);
+  letter-spacing: 0.01em;
 }
 
-.contact-button:hover {
-  background-color: var(--primary-color-dark);
+.download-button:hover {
+  background: var(--primary-color-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(var(--primary-color-rgb), 0.35);
+  color: #fff;
 }
 
-/* Image Container - Right Side (Orange Circle Position) */
-.hero-image-container {
-  position: relative;
-  width: 300px;
-  height: 300px;
+.download-button:active {
+  transform: translateY(0);
+}
+
+/* Social links */
+.hero-social-links {
   display: flex;
-  align-items: flex-end; /* Align image to the bottom */
-  justify-content: center;
-  flex-shrink: 0;
+  gap: 14px;
+  align-items: center;
 }
 
-.hero-image-container::before {
-  content: '';
-  position: absolute;
-  bottom: 0; /* Position at the bottom */
-  left: 0;
-  width: 100%;
-  height: 100%; /* Make it slightly smaller than the container */
-  border-radius: 50%;
-  background-color: var(--primary-color);
-  z-index: 0;
-  animation: pulse 2s infinite;
-}
-
-.hero-image-circle {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background-color: var(--primary-color-light);
-  z-index: 1;
-}
-
-.hero-image {
-  position: relative; /* Let it be positioned by the flex container */
-  width: 100%;
-  height: auto;
-  z-index: 2; /* Above the new circle */
-  border-radius: 50%;
-}
-
-/* Keyframes for the pulsing animation */
-@keyframes pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(var(--primary-color-rgb), 0.7);
-  }
-  70% {
-    box-shadow: 0 0 0 20px rgba(var(--primary-color-rgb), 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(var(--primary-color-rgb), 0);
-  }
-}
-
-/* Scroll Down Indicator */
-.scroll-down-indicator {
-  text-align: center;
-  margin-top: auto;
-  padding-bottom: 20px;
-  color: var(--primary-color);
-  font-weight: 500;
+.hero-social-links a {
   display: flex;
   align-items: center;
-  gap: 10px;
   justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #fff;
+  color: #555;
+  font-size: 1.15rem;
+  text-decoration: none;
+  border: 1px solid #e0e0e0;
+  transition: all 0.25s ease;
 }
 
-/* Responsive adjustments */
-@media (max-width: 768px) {
-  .hero-content {
+.hero-social-links a:hover {
+  color: #fff;
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(var(--primary-color-rgb), 0.3);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+  .hero-section {
+    padding: 32px 20px;
+  }
+
+  .hero-contact {
     flex-direction: column;
-    text-align: center;
-    gap: 30px;
+    gap: 10px;
+    align-items: center;
   }
 
-  .hero-social-links {
-    flex-direction: row;
-    justify-content: center;
-    width: auto;
-    order: -1; /* Move to top on mobile */
+  .hero-actions {
+    flex-direction: column;
+    gap: 16px;
   }
 
-  .hero-main-info {
-    text-align: center;
-    max-width: 100%;
-    margin-right: 0;
-    order: 1;
-  }
-
-  .hero-main-info h1 {
-    font-size: 2.5em;
-  }
-
-  .hero-image-container {
-    order: 2;
-    width: 200px;
-    height: 200px;
-  }
-
-  .hero-image {
+  .download-button {
     width: 100%;
-    height: auto;
-  }
-
-  .contact-button {
-    margin: 0 auto;
+    justify-content: center;
   }
 }

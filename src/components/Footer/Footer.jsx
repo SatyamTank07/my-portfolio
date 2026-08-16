@@ -32,15 +32,15 @@ const Footer = () => {
           <div className="footer-nav">
             <ul>
               <li>
-                <a href="#blog">
-                  <FaMedium className="nav-icon" />
-                  Blog
-                </a>
-              </li>
-              <li>
                 <a href="#projects">
                   <FaCode className="nav-icon" />
                   Projects
+                </a>
+              </li>
+              <li>
+                <a href="#blog">
+                  <FaMedium className="nav-icon" />
+                  Blog
                 </a>
               </li>
               <li>

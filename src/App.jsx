@@ -7,7 +7,6 @@ import Header from './components/Header/Header.jsx';
 import Hero from './components/Hero/Hero.jsx';
 import Projects from './components/Projects/Projects.jsx';
 import ScrollToTop from './components/ScrollToTop/ScrollToTop.jsx';
-import Skills from './components/Skills/Skills.jsx';
 
 function App() {
   return (
@@ -16,9 +15,8 @@ function App() {
       <main>
         <Hero />
         <Experience />
-        <Skills />
-        <Blog />
         <Projects />
+        <Blog />
         <Contact />
       </main>
       <ScrollToTop />

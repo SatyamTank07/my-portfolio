@@ -1,3 +1,5 @@
+@import "tailwindcss";
+
 :root {
   --primary-color: #8a2be2;
   --primary-color-dark: #7a1ed1; /* A slightly darker shade for hover states */
